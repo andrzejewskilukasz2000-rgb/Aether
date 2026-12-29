@@ -1,3 +1,4 @@
+
 name: Build AETHER Client
 
 on:
@@ -19,14 +20,23 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Build with Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
 
-      - name: Build mod
-        run: chmod +x gradlew && ./gradlew build
+      - name: Build AETHER
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name settings.gradle -not -path '*/.gradle/*' | head -n 1)")
+          if [ -z "$PROJECT_DIR" ] || [ "$PROJECT_DIR" = "." ]; then
+            PROJECT_DIR="."
+          fi
+          echo "Building in: $PROJECT_DIR"
+          gradle -p "$PROJECT_DIR" build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: AETHER-Client-V5
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'
+          if-no-files-found: error
