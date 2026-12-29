@@ -1,55 +1,35 @@
-
-name: Build AETHER Client
+name: AeroLite Build
 
 on:
-  workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Java 21
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.11.1'
+          gradle-version: '8.12'
 
-      - name: Extract project ZIP if needed
-        run: |
-          find . -maxdepth 3 -type f -name '*.zip' \
-            -not -path './.git/*' -print \
-            -exec unzip -o {} -d ./extracted \;
+      - name: Build
+        run: gradle --no-daemon clean build
 
-      - name: Find and build AETHER
-        run: |
-          FILE=$(find . -type f \( -name settings.gradle -o -name settings.gradle.kts -o -name build.gradle -o -name build.gradle.kts \) \
-            -not -path './.git/*' \
-            -not -path '*/.gradle/*' | head -n 1)
-
-          if [ -z "$FILE" ]; then
-            echo "ERROR: Gradle project not found!"
-            find . -maxdepth 4 -type f
-            exit 1
-          fi
-
-          DIR=$(dirname "$FILE")
-          echo "Project found: $DIR"
-          gradle -p "$DIR" build
-
-      - name: Upload JAR
+      - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: AETHER-Client-V5
-          path: '**/build/libs/*.jar'
-          if-no-files-found: error
+          name: AeroLite-Client
+          path: build/libs/*.jar
