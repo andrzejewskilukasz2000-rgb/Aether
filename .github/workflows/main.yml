@@ -25,14 +25,27 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build AETHER
+      - name: Extract project ZIP if needed
         run: |
-          PROJECT_DIR=$(dirname "$(find . -name settings.gradle -not -path '*/.gradle/*' | head -n 1)")
-          if [ -z "$PROJECT_DIR" ] || [ "$PROJECT_DIR" = "." ]; then
-            PROJECT_DIR="."
+          find . -maxdepth 3 -type f -name '*.zip' \
+            -not -path './.git/*' -print \
+            -exec unzip -o {} -d ./extracted \;
+
+      - name: Find and build AETHER
+        run: |
+          FILE=$(find . -type f \( -name settings.gradle -o -name settings.gradle.kts -o -name build.gradle -o -name build.gradle.kts \) \
+            -not -path './.git/*' \
+            -not -path '*/.gradle/*' | head -n 1)
+
+          if [ -z "$FILE" ]; then
+            echo "ERROR: Gradle project not found!"
+            find . -maxdepth 4 -type f
+            exit 1
           fi
-          echo "Building in: $PROJECT_DIR"
-          gradle -p "$PROJECT_DIR" build
+
+          DIR=$(dirname "$FILE")
+          echo "Project found: $DIR"
+          gradle -p "$DIR" build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
