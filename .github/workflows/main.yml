@@ -1,0 +1,57 @@
+
+name: Build Lumen Client
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      # JDK 25 only runs Gradle/Loom; the mod is compiled with --release 21.
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: microsoft
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.8.2'
+
+      - name: Build mod
+        run: gradle build --stacktrace
+
+      - name: Assemble modpack (.mrpack)
+        run: |
+          mkdir -p dist modpack/overrides/mods
+          cp build/libs/lumen-client-*.jar dist/
+          cp build/libs/lumen-client-*.jar modpack/overrides/mods/
+          cd modpack
+          zip -r ../dist/LumenClient-1.21.4.mrpack modrinth.index.json overrides
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: lumen-client
+          path: dist/
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "Lumen Client $GITHUB_REF_NAME" --generate-notes
+Kluczowe części: fetch-depth nie jest potrzebny, bo gh release create --generate-notes i tak działa na płytkim klonie. contents: write musi zostać, inaczej krok publikowania release dostanie 403. Krok z .mrpack zakłada, że modpack/ jest w repo — jeśli go tam nie masz, skopiuj sam plik modrinth.index.json do modpack/ albo usuń ten krok.
+Jeśli chcesz to samo bez publikowania release, wystarczy wyciąć ostatni krok (Publish release) i zostawić Upload artifacts — wtedy artefakt ściągasz z zakładki Actions.
