@@ -1,0 +1,6 @@
+{
+  "Modrinth-App/Prism: import modpacka": "Wrzuc modpack/modrinth.index.json razem z katalogiem modpack/overrides/ (build moda w overrides/mods/) do jednego archiwum .mrpack i zaimportuj je w aplikacji. Sam plik JSON nie jest archiwum.",
+  "Fabric (recznie)": "Utworz profil 1.21.4 + Fabric Loader >= 0.16.9 i wrzuc do .minecraft/mods: wlasny build lumen-client-*.jar, fabric-api, sodium, lithium, ferritecore, immediatelyfast, entityculling, opcjonalnie iris + shaderpack.",
+  "Mody opcjonalne (dodaj sam, po jednym na raz)": "ModernFix (NNAgCjsB nie - to EntityCulling; ModernFix id: nmDcB62a), BadOptimizations, Krypton, Dynamic FPS.",
+  "Uwaga o wersjach": "Przy zmianie wersji moda zmien tez sha1/sha512 w modrinth.index.json, inaczej Modrinth App odrzuci plik."
+}

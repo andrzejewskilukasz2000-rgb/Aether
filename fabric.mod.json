@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "lumenclient",
+  "version": "${version}",
+  "name": "Lumen Client",
+  "description": "Lightweight, minimalist client: ClickGUI, draggable HUD, smooth zoom and a custom main menu.",
+  "authors": ["Lumen Client contributors"],
+  "license": "MIT",
+  "icon": "assets/lumenclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.lumen.client.LumenClient"]
+  },
+  "mixins": ["lumenclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

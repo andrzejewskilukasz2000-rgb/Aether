@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.21.4",
+  "name": "Lumen Client 1.21.4",
+  "summary": "Minimalistyczny, ultra-wydajny client: wlasny mod (ClickGUI, HUD, Zoom) + zestaw modow wydajnosciowych i shadery.",
+  "files": [
+    {
+      "path": "mods/sodium-fabric-0.6.13+mc1.21.4.jar",
+      "hashes": {
+        "sha1": "c881d2db971207c396b5629632437f1520c0c478",
+        "sha512": "2c72ca2ddfd27e29ff6c24fccdf6f3d80857bd1014c707017f96cb4a424f94918e53ba21d85f22e3c9171803f8d2c12c99ae857d38d8e85546cc65960b95a2f1"
+      },
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/AANobbMI/versions/c3YkZvne/sodium-fabric-0.6.13%2Bmc1.21.4.jar"],
+      "fileSize": 1306799
+    },
+    {
+      "path": "mods/lithium-fabric-0.15.3+mc1.21.4.jar",
+      "hashes": {
+        "sha1": "b7100505d1178b0f9a1dac4a24472ad1293b890c",
+        "sha512": "b8b541c0e968571c8972872b342e34b92573bc9210d455dc1349589f30a67a90d930dbfd99b176ab9b110350ceb53e11118378dc13a35e83a9090826627bdac0"
+      },
+      "env": { "client": "required", "server": "optional" },
+      "downloads": ["https://cdn.modrinth.com/data/gvQqBUqZ/versions/u8pHPXJl/lithium-fabric-0.15.3%2Bmc1.21.4.jar"],
+      "fileSize": 797555
+    },
+    {
+      "path": "mods/ferritecore-7.1.1-fabric.jar",
+      "hashes": {
+        "sha1": "ee08ca5fd2a7a02dbade048745533b5570a826f0",
+        "sha512": "f41dc9e8b28327a1e29b14667cb42ae5e7e17bcfa4495260f6f851a80d4b08d98a30d5c52b110007ee325f02dac7431e3fad4560c6840af0bf347afad48c5aac"
+      },
+      "env": { "client": "required", "server": "optional" },
+      "downloads": ["https://cdn.modrinth.com/data/uXXizFIs/versions/IPM0JlHd/ferritecore-7.1.1-fabric.jar"],
+      "fileSize": 107026
+    },
+    {
+      "path": "mods/ImmediatelyFast-Fabric-1.8.9+1.21.4.jar",
+      "hashes": {
+        "sha1": "05627c1afb992288310c1418ff5c758502f545ae",
+        "sha512": "1a651071493996781b4e0cbf1c219ed42e66706646745eeb5a91b3544a30b5a5aab220a17398f59bfb6a655ddc5d319cd410dac083bcc3266b430a0e93bc516b"
+      },
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/5ZwdcRci/versions/RpK8K0kN/ImmediatelyFast-Fabric-1.8.9%2B1.21.4.jar"],
+      "fileSize": 333506
+    },
+    {
+      "path": "mods/entityculling-fabric-1.12.3-mc1.21.4.jar",
+      "hashes": {
+        "sha1": "2d0d5f2a25bb11039832374db3374dd012c6e659",
+        "sha512": "1c5971ec43ff0a71af31ba14f60fc0ed35b839bea08b038cf3d03fed327b918f172e1bbb6f93d33746fc0fe950e84587067166574388db73b65ef176442400e8"
+      },
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/NNAgCjsB/versions/9ZHqxyOt/entityculling-fabric-1.12.3-mc1.21.4.jar"],
+      "fileSize": 1538987
+    },
+    {
+      "path": "mods/iris-fabric-1.8.8+mc1.21.4.jar",
+      "hashes": {
+        "sha1": "54f7ab6450530bdca2ba44887b53458f78a256ef",
+        "sha512": "5296c4b0c0be6d5259b985577154c02e6534818465205e6995b5229b26414b423d333199152693118a897f31312e4de051abe28df7d0dd0950c8b649e54a50a0"
+      },
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/YL57xq9U/versions/Ca054sTe/iris-fabric-1.8.8%2Bmc1.21.4.jar"],
+      "fileSize": 2682702
+    },
+    {
+      "path": "mods/fabric-api-0.119.4+1.21.4.jar",
+      "hashes": {
+        "sha1": "1c7871b6af04edc8b8f0dbad12606d67f6118a11",
+        "sha512": "16b679f6a42549ca3b6bc147de710b2c8ba2d5e4661ed88df22782c05a4a5f6c1163d7b13867687ed91acde0fdfe5a5037d05662431c946865b58396284e7ee7"
+      },
+      "env": { "client": "required", "server": "required" },
+      "downloads": ["https://cdn.modrinth.com/data/P7dR8mSH/versions/p96k10UR/fabric-api-0.119.4%2B1.21.4.jar"],
+      "fileSize": 2149128
+    },
+    {
+      "path": "shaderpacks/ComplementaryUnbound_r5.10.1.zip",
+      "hashes": {
+        "sha1": "25b3b06a6101c1e401e1d4074beaa9b23fe77cc5",
+        "sha512": "a4dd92aad49c96db70c12e5958febb45aea39db9d05705b9e7cab564c3e24c7b41ed39ce900a955747f2505728198b996320117429a26854781ec47264dbad02"
+      },
+      "env": { "client": "required", "server": "unsupported" },
+      "downloads": ["https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip"],
+      "fileSize": 567670
+    }
+  ],
+  "dependencies": {
+    "minecraft": "1.21.4",
+    "fabric-loader": ">=0.16.9"
+  }
+}
